@@ -21,6 +21,7 @@ interface StoreState extends AppState {
   initialize: () => void;
   replaceAllState: (newState: AppState) => void;
   addExpression: (expr: Expression) => void;
+  addExpressions: (exprs: Expression[]) => void;
   updateExpression: (expr: Expression) => void;
   deleteExpression: (id: string) => void;
   updateReviewRecord: (expressionId: string, masteryLevel: number) => void;
@@ -131,6 +132,28 @@ export const useStore = create<StoreState>((set, get) => ({
         ...state,
         expressions: [...state.expressions, expr],
         reviewRecords: [...state.reviewRecords, createInitialReviewRecord(expr.id)],
+        dailyLogs: newLogs,
+      };
+      saveState(newState);
+      return newState;
+    });
+  },
+
+  addExpressions: (exprs: Expression[]) => {
+    if (exprs.length === 0) return;
+    set((state) => {
+      const today = getToday();
+      const newLogs = updateDailyLog(state.dailyLogs, today, (log) => ({
+        ...log,
+        newExpressions: log.newExpressions + exprs.length,
+      }));
+      const newState: AppState = {
+        ...state,
+        expressions: [...state.expressions, ...exprs],
+        reviewRecords: [
+          ...state.reviewRecords,
+          ...exprs.map((e) => createInitialReviewRecord(e.id)),
+        ],
         dailyLogs: newLogs,
       };
       saveState(newState);

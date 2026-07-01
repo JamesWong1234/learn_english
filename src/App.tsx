@@ -4,6 +4,7 @@ import AppLayout from '@/components/Layout/AppLayout';
 import HomePage from '@/pages/Home/HomePage';
 import LibraryPage from '@/pages/Library/LibraryPage';
 import AddExpressionPage from '@/pages/Library/AddExpressionPage';
+import BatchImportPage from '@/pages/Library/BatchImportPage';
 import FlashcardPage from '@/pages/Flashcard/FlashcardPage';
 import QuizPage from '@/pages/Quiz/QuizPage';
 import StatsPage from '@/pages/Stats/StatsPage';
@@ -26,6 +27,7 @@ function App() {
           <Route path="library" element={<LibraryPage />} />
           <Route path="library/add" element={<AddExpressionPage />} />
           <Route path="library/edit/:id" element={<AddExpressionPage />} />
+          <Route path="library/import" element={<BatchImportPage />} />
           <Route path="flashcard" element={<FlashcardPage />} />
           <Route path="quiz" element={<QuizPage />} />
           <Route path="stats" element={<StatsPage />} />

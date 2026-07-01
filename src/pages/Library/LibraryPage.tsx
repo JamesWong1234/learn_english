@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, BookOpen, ChevronDown, ChevronUp, Sparkles, Pencil, Trash2 } from 'lucide-react';
+import { Search, X, BookOpen, ChevronDown, ChevronUp, Sparkles, Pencil, Trash2, Plus, Upload } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { scenes } from '@/data/scenes';
 
@@ -90,7 +90,25 @@ const LibraryPage: React.FC = () => {
     <div className="min-h-screen bg-cream-light pb-20">
       {/* Header */}
       <div className="bg-forest px-4 pt-6 pb-4">
-        <h1 className="text-cream text-xl font-display font-bold mb-4">表达库</h1>
+        <div className="flex items-center justify-between mb-4">
+          <h1 className="text-cream text-xl font-display font-bold">表达库</h1>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => navigate('/library/import')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cream/15 text-cream text-xs font-medium hover:bg-cream/25 transition-colors"
+            >
+              <Upload className="w-3.5 h-3.5" />
+              批量导入
+            </button>
+            <button
+              onClick={() => navigate('/library/add')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber text-cream text-xs font-medium hover:bg-amber-dark transition-colors"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              添加
+            </button>
+          </div>
+        </div>
 
         {/* Search */}
         <div className="relative">
